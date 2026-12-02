@@ -35,7 +35,7 @@
   const card = (b) => {
     const label = `${b.brand} ${b.name}, ${b.colour}`;
     const img = b.cutout
-      ? `<img class="cut" src="img/cut/${b.id}.webp?v=3" alt="${esc(label)}" loading="lazy" width="900" height="380">`
+      ? `<img class="cut" src="img/cut/${b.id}.webp?v=4" alt="${esc(label)}" loading="lazy" width="900" height="380">`
       : `<img class="photo" src="${src(b, 1)}" alt="${esc(label)}" loading="lazy" width="800" height="1000">`;
     return `
     <article class="card" data-brand="${esc(b.brand)}" data-cut="${esc(b.cut)}" style="--glow:${esc(b.glow)}">
