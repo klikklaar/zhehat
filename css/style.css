@@ -41,7 +41,7 @@ h3{font-size:26px;font-weight:800}
 .wa-ico{width:20px;height:20px;flex:none}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #1d1d1d}
+.top{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid #1d1d1d}
 .top-in{display:flex;align-items:center;gap:24px;height:68px}
 .brand img{height:38px;width:auto}
 .nav{display:flex;gap:28px;margin-inline-start:auto;font-weight:600;font-size:15px}
