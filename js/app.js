@@ -49,11 +49,14 @@
         <span class="b">${esc(b.brand)}</span>
         <h3>${esc(b.name)}</h3>
         <div class="meta"><span><i class="sw"></i>${esc(b.colour)}</span><span>${esc(b.cut)} collar</span></div>
-        <a class="btn btn-wa" href="${waLink(askText(b))}"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Ask on WhatsApp</a>
+        <a class="btn btn-wa" href="${waLink(askText(b))}"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg><span class="long">Ask on&nbsp;</span>WhatsApp</a>
       </div>
     </article>`;
   };
   grid.innerHTML = BOOTS.map(card).join("");
+  // Soft glow colour without color-mix (older phones)
+  const soft = (hex) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},.42)`; };
+  grid.querySelectorAll(".card").forEach((el, i) => el.style.setProperty("--glow-soft", soft(BOOTS[i].glow)));
   document.querySelectorAll("[data-count]").forEach((el) => {
     const k = el.dataset.count;
     el.textContent = k === "all" ? BOOTS.length : BOOTS.filter((b) => b.brand === k).length;
@@ -79,6 +82,8 @@
       state[key] = c.dataset[key];
       seg.querySelectorAll(".chip").forEach((x) => { x.classList.toggle("on", x === c); x.setAttribute("aria-pressed", x === c); });
       apply();
+      const top = document.getElementById("boots").getBoundingClientRect().top;
+      if (top < -200) document.getElementById("grid").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
@@ -98,6 +103,14 @@
     setTimeout(() => { sImg.src = src(spot, n); sImg.alt = `${spot.brand} ${spot.name}, ${spot.colour}, photo ${n}`; sImg.style.opacity = 1; }, 150);
     [...sThumbs.children].forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
   });
+
+  // Floating WhatsApp button: show after the hero
+  const fwa = document.querySelector(".float-wa");
+  const hero = document.querySelector(".hero");
+  if (fwa && hero && "IntersectionObserver" in window) {
+    fwa.classList.add("off");
+    new IntersectionObserver(([e]) => fwa.classList.toggle("off", e.isIntersecting), { threshold: 0.15 }).observe(hero);
+  }
 
   // Photo viewer
   const dlg = document.getElementById("viewer");
@@ -132,10 +145,12 @@
     thumbs.innerHTML = b.photos > 1 ? t : "";
     thumbs.querySelectorAll("button").forEach((x, n) => x.addEventListener("click", () => go(n)));
     if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+    document.body.classList.add("lock");
     track.scrollLeft = 0;
     mark();
   };
-  const close = () => { if (dlg.open) dlg.close(); };
+  const close = () => { if (dlg.open) dlg.close(); else dlg.removeAttribute("open"); document.body.classList.remove("lock"); };
+  dlg.addEventListener("close", () => document.body.classList.remove("lock"));
   document.addEventListener("click", (e) => { const p = e.target.closest("[data-open]"); if (p) open(p.dataset.open); });
   document.getElementById("v-close").addEventListener("click", close);
   dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
