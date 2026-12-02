@@ -6,9 +6,10 @@
   const BOOTS = [
     { id: "phantom6-low-red", brand: "Nike", name: "Phantom 6 Low Elite", colour: "Red and black", cut: "Low", photos: 10, glow: "#ff3b2f", isNew: true, cutout: true },
     { id: "phantom6-high-blue", brand: "Nike", name: "United Phantom 6 High Elite", colour: "Blue", cut: "High", photos: 7, glow: "#2b8cff", isNew: true, cutout: true },
+    { id: "phantom6-low-blackgreen", brand: "Nike", name: "Phantom 6 Low Elite", colour: "Black and green", cut: "Low", photos: 1, glow: "#22d66b", isNew: true, cutout: true },
     { id: "phantom-high-red", brand: "Nike", name: "Phantom 6 High Elite", colour: "Red and black", cut: "High", photos: 2, glow: "#ff3b2f", cutout: true },
     { id: "phantom-low-pink", brand: "Nike", name: "Phantom 6 Low Elite", colour: "Pink and white", cut: "Low", photos: 1, glow: "#ff2d8f", cutout: true },
-    { id: "phantom-high-skyblue", brand: "Nike", name: "Phantom 6 High Elite", colour: "Light blue and orange", cut: "High", photos: 2, glow: "#ff7a2a", cutout: true },
+    { id: "phantom-high-skyblue", brand: "Nike", name: "Phantom 6 High Elite", colour: "Light blue and orange", cut: "High", photos: 3, glow: "#ff7a2a", cutout: true },
     { id: "phantom6-low-white", brand: "Nike", name: "Phantom 6 Low Elite", colour: "White and teal", cut: "Low", photos: 1, glow: "#14c4c4", cutout: true },
     { id: "phantom-blue", brand: "Nike", name: "Phantom Low", colour: "Blue, white and pink", cut: "Low", photos: 1, glow: "#3b4bff", cutout: true },
     { id: "phantom-high-white", brand: "Nike", name: "Phantom 6 High Elite", colour: "White and teal", cut: "High", photos: 2, glow: "#14c4c4" },
